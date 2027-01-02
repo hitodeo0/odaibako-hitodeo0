@@ -1,52 +1,144 @@
 @charset "utf-8";
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap");
 
-*:focus {
-    outline: none;
+/* 見た目は https://hitodeo0.github.io/shinkai11000m/ に合わせている。
+   白地に黒い字を並べるだけで、黒い枠は主役の1通にだけ使う */
+
+* {
+    box-sizing: border-box;
 }
 
 html {
-    min-height: 100%;
-    word-wrap: normal;
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
-    -webkit-text-size-adjust: 100%;
-    margin: 5%;
-    min-height: 100%;
-    flex-direction: column;
-
-    font-size: 100%;
+    margin: 0;
+    padding: 28px 5% 48px;
+    background: #ffffff;
     color: #191919;
     font-family: 'Noto Sans JP', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
 }
 
-header {
-    position: relative;
-    height: 20vh;
-    background: url(img/header.png) center / cover;
-    background-color: rgba(255, 255, 255, 0.5);
+h1 {
+    margin: 0 2px 14px;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.35;
 }
 
 a {
-    color: #93c8e5;
+    color: #2b7fa8;
     text-decoration: none;
 }
 
+a:hover {
+    color: #93c8e5;
+}
+
+:focus-visible {
+    outline: 2px solid #2b7fa8;
+    outline-offset: 2px;
+}
+
+/* お題の本文 */
 blockquote {
-    background-color: #e4e4e4;
-    padding: 1rem;
-    border-radius: 5px;
+    margin: 0;
+    padding: 26px 24px 68px; /* 下は日時の分を空ける */
+    border: 2px solid #191919;
+    border-radius: 6px;
 }
 
 .message {
-    font-size: 100%;
+    line-height: 1.9;
     /* 改行を反映 */
     white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
+/* 日時。HTMLでは本文の箱の外にあるので、上にずらして箱の右下に入れる */
 .timestamp {
+    height: 22px;
+    margin: -50px 26px 52px;
     text-align: right;
-    font-size: 80%;
-    color: #bbbbbb;
-    margin-bottom: 2rem;
+    font-size: 13px;
+    line-height: 22px;
+    color: #6b6b6b;
+}
+
+/* 「感想とかお題を送る」ボタン */
+.timestamp + div {
+    text-align: center;
+}
+
+.timestamp + div a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    background: #93c8e5;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* 一覧 */
+.list {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 32px 48px;
+}
+
+.list ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.list a {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    padding: 11px 2px;
+    color: #191919;
+}
+
+.list a:hover span {
+    color: #93c8e5;
+}
+
+.list span {
+    overflow-wrap: anywhere;
+}
+
+.list time {
+    flex: none;
+    font-size: 13px;
+    color: #6b6b6b;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 599px) {
+    body,
+    .list {
+        padding: 16px 14px 32px;
+    }
+
+    /* 番号の見出しを1行に収める */
+    h1 {
+        font-size: min(18px, 4.7vw);
+        white-space: nowrap;
+    }
+
+    .list h1 {
+        font-size: 32px;
+    }
+
+    .list a {
+        flex-direction: column;
+        gap: 0;
+    }
 }

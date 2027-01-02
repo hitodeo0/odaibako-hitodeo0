@@ -2,10 +2,11 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>☄一覧</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body class="list">
   <h1>☄一覧</h1>
   <ul id="message-list"></ul>
 
@@ -18,7 +19,11 @@
           const li = document.createElement("li");
           const a = document.createElement("a");
           a.href = "messages/" + item.filename;
-          a.textContent = `${item.date} - ${item.message}`;
+          const time = document.createElement("time");
+          time.textContent = item.date;
+          const text = document.createElement("span");
+          text.textContent = item.message + (item.message.length >= 30 ? "…" : ""); // list.jsonには先頭の30文字だけ入っている
+          a.append(time, text);
           li.appendChild(a);
           ul.appendChild(li);
         });
