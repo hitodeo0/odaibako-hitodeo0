@@ -141,4 +141,9 @@ blockquote {
         flex-direction: column;
         gap: 0;
     }
+
+    /* 本文を日付より右に下げて、1通ずつの区切りを見やすくする */
+    .list span {
+        padding-left: 1.25em;
+    }
 }
